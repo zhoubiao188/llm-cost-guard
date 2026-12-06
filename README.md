@@ -5,6 +5,8 @@
 Spring Boot 3.5 + Spring Cloud Gateway + React 19 实现的多租户 LLM 成本守卫：请求发出前按最坏情况预扣预算，响应结束后按 provider 返回的真实 `usage` 结算；流式 SSE 通过增量解析最终 usage 块，同样不会漏账。
 
 > 一个 Agent 卡在重试循环里，一晚上烧掉整月预算——这不是假设，而是缺少预算闸门时最常见的生产事故。CostGuard 把“钱”变成网关的一等公民。
+>
+> 📖 配套实战文章：[Agent 重试 47 次，账单多了 3000 块：Spring Boot 3.5 + Spring Cloud Gateway 给 LLM 调用装预算闸门](https://blog.csdn.net/qwe86314/article/details/171941536)
 
 ![CostGuard Dashboard](docs/dashboard.png)
 

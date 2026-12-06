@@ -4,7 +4,7 @@
 >
 > 技术栈：Java 17 · Spring Boot 3.5.16 · Spring Cloud 2025.0.3 · Gateway 4.3.5 · React 19 · Vite 6 · Redis（Lua）
 
-![CostGuard Dashboard](https://raw.githubusercontent.com/zhoubiao188/llm-cost-guard/main/docs/dashboard.png)
+![CostGuard Dashboard](https://cdn.jsdelivr.net/gh/zhoubiao188/llm-cost-guard@main/docs/dashboard.png)
 
 ## 一、事故不是“模型太贵”，而是“没有闸门”
 
@@ -348,7 +348,9 @@ public Mono<Void> writeWith(Publisher<? extends DataBuffer> body) {
     if (!writeStarted.compareAndSet(false, true)) {
         return super.writeWith(body);
     }
-    if (!isSuccess()) {
+    HttpStatusCode statusCode = getStatusCode();
+    boolean success = statusCode == null || statusCode.is2xxSuccessful();
+    if (!success) {
         return writeBuffered(body, context, false);
     }
     return (context.stream() || isEventStream())
@@ -596,7 +598,7 @@ mvn test
 
 ## 十三、源码
 
-完整代码、Docker 化的后续计划、以及 Dashboard 都在这里：
+完整代码与 Dashboard 都在这里：
 
 **https://github.com/zhoubiao188/llm-cost-guard**
 
