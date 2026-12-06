@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cost-guard-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 3000
+            response-timeout: 120s
+          routes:
+            - id: llm-upstream
+              uri: ${UPSTREAM_URI:http://localhost:8081}
+              predicates:
+                - Path=/v1/**
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  health:
+    redis:
+      enabled: false
+
+costguard:
+  default-tenant: anonymous
+  default-daily-budget-usd: 5.00
+  per-request-max-usd: 0.50
+  reserve-output-tokens: 1024
+  max-reserve-output-tokens: 4096
+  store: ${COSTGUARD_STORE:memory}
+  paths:
+    - /v1/chat/completions
+  tenants:
+    team-alpha: 2.00
+    team-beta: 0.50
+    team-gamma: 0.05
+
+logging:
+  level:
+    io.costguard: INFO
